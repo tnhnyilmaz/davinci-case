@@ -1,69 +1,33 @@
-# React + TypeScript + Vite
+# Davinci Case
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
+Davinci Case, Vite, React ve TypeScript kullanarak geliştirilmiş modern bir frontend şablonudur. Bu şablon, hızlı geliştirme, modüler yapı ve yüksek performans için optimize edilmiştir.
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
 - [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Expanding the ESLint configuration
+## Özellikler
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Vite ile Hızlı Başlangıç: Geliştirme sürecini hızlandıran modern bir yapılandırma.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+React ve TypeScript Desteği: Güçlü tip denetimi ve bileşen tabanlı geliştirme.
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+Tailwind CSS Entegrasyonu: Hızlı ve esnek stil yazımı için modern bir CSS framework'ü.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+ESLint ve Prettier Konfigürasyonu: Kod kalitesini ve tutarlılığını artırmak için önceden yapılandırılmış araçlar.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+SWC ile Hızlı Derleme: @vitejs/plugin-react-swc kullanarak hızlı ve verimli derleme süreci.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Kurulum
+
+git clone https://github.com/tnhnyilmaz/davinci-case.git
+cd davinci-case
+npm install
+npm run dev
+
+
+## Uygulama Ekran Görüntüleri
+<img width="2064" height="1508" alt="DAVINCI" src="https://github.com/user-attachments/assets/879de4c2-1f67-477d-b89d-677df86d7550" />
+
+
+
