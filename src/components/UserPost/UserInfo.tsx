@@ -1,4 +1,3 @@
-import React from 'react'
 import { FaPhone } from 'react-icons/fa'
 import { FaSignsPost } from 'react-icons/fa6'
 import { IoLocationSharp, IoMegaphone } from 'react-icons/io5'
