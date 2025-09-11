@@ -27,10 +27,10 @@ SWC ile Hızlı Derleme: @vitejs/plugin-react-swc kullanarak hızlı ve verimli 
 
 ## Kurulum
 
-git clone https://github.com/tnhnyilmaz/davinci-case.git
-cd davinci-case
-npm install
-npm run dev
+- git clone https://github.com/tnhnyilmaz/davinci-case.git
+- cd davinci-case
+- npm install
+- npm run dev
 
 
 ## Uygulama Ekran Görüntüleri
