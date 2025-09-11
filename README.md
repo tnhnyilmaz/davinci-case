@@ -37,13 +37,6 @@ SWC ile Hızlı Derleme: @vitejs/plugin-react-swc kullanarak hızlı ve verimli 
 <img width="2064" height="1508" alt="DAVINCI" src="https://github.com/user-attachments/assets/879de4c2-1f67-477d-b89d-677df86d7550" />
 
 ## Proje Dosya Yapısı
-davinci-case/
-├─ src/
-│ ├─ components/
-│ ├─ pages/
-│ ├─ redux/
-│ └─ styles/
-├─ public/
-├─ package.json
-└─ tailwind.config.js
+<img width="168" height="182" alt="image" src="https://github.com/user-attachments/assets/f5706b95-dcae-4eb5-8867-5210f3a7ad08" />
+
 
