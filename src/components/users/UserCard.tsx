@@ -51,7 +51,7 @@ const UserCard = ({ user }: UserCardProps) => {
                         </div>
                         <div className='flex items-center gap-2 text-white text-sm'>
                             <IoLocationSharp />
-                            {user.address.city}
+                            {user.address?.city ?? "Loading..."}
                         </div>
                         <div className='flex items-center gap-2 text-white text-sm'>
                             <FaPhone />

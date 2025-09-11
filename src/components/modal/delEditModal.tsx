@@ -1,7 +1,4 @@
 import React from 'react';
-import type { AppDispatch } from '../../redux/store';
-import { useDispatch } from 'react-redux';
-import { deletePost } from '../../redux/postsSlice';
 
 type delEditModalProps = {
     delEdit: {
@@ -15,8 +12,6 @@ type delEditModalProps = {
 
 }
 const DelEditModal = ({ delEdit, setDeleteModal ,onConfirm}: delEditModalProps) => {
-    const dispatch = useDispatch<AppDispatch>();
-
 
     return (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -32,8 +27,8 @@ const DelEditModal = ({ delEdit, setDeleteModal ,onConfirm}: delEditModalProps) 
                     </button>
                     <button
                         onClick={() => {
-                            if (onConfirm) onConfirm(); // delete işlemi burada tetiklenir
-                            setDeleteModal(false); // modal kapansın
+                            if (onConfirm) onConfirm();
+                            setDeleteModal(false); 
                         }}
                         className={`px-4 py-2 text-white rounded hover:opacity-80 ${delEdit.type === 'delete' ? 'bg-red-500 hover:bg-red-600' : 'bg-blue-500 hover:bg-blue-600'
                             }`}

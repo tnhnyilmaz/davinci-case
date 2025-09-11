@@ -1,101 +1,131 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import BackgroundShape from '../components/background/BackgroundShape';
-import PostCard from '../components/background/post/PostCard';
-import DelEditModal from '../components/modal/delEditModal';
-import EditModal from '../components/modal/editModal';
-import { deletePost, editPost, fetchPosts } from '../redux/postsSlice';
-import type { AppDispatch, RootState } from '../redux/store';
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import BackgroundShape from "../components/background/BackgroundShape";
+import PostCard from "../components/background/post/PostCard";
+import { deletePost, editPost, fetchPosts } from "../redux/postsSlice";
+import type { AppDispatch, RootState } from "../redux/store";
+import { fetchUserById } from "../redux/usersSlice";
+
+const DelEditModal = React.lazy(() => import("../components/modal/delEditModal"));
+const EditModal = React.lazy(() => import("../components/modal/editModal"));
+
+type User = { id: number; name: string; username: string; };
 
 const PostsPage = () => {
     const dispatch = useDispatch<AppDispatch>();
-    const { posts, loading, error } = useSelector(
-        (state: RootState) => state.posts
-    );
-    const [deleteModal, setDeleteModal] = React.useState(false);
-    const [edit, setEdit] = React.useState(false);
-    const [selectedPostId, setSelectedPostId] = React.useState<number | null>(null);
-    const [editedTitle, setEditedTitle] = React.useState("");
-    const [editedBody, setEditedBody] = React.useState("");
-    const [selectedPostForEdit, setSelectedPostForEdit] = React.useState<number | null>(null);
 
+    const posts = useSelector((state: RootState) => state.posts.posts);
+    const postsLoading = useSelector((state: RootState) => state.posts.loading);
+    const postsError = useSelector((state: RootState) => state.posts.error);
+
+    const users = useSelector((state: RootState) => state.users.users);
+    const usersLoading = useSelector((state: RootState) => state.users.loading);
+    const usersError = useSelector((state: RootState) => state.users.error);
+
+    const [deleteModal, setDeleteModal] = useState(false);
+    const [edit, setEdit] = useState(false);
+    const [selectedPostId, setSelectedPostId] = useState<number | null>(null);
+    const [editedTitle, setEditedTitle] = useState("");
+    const [editedBody, setEditedBody] = useState("");
+    const [selectedPostForEdit, setSelectedPostForEdit] = useState<number | null>(null);
+
+    useEffect(() => { dispatch(fetchPosts()); }, [dispatch]);
 
     useEffect(() => {
-        dispatch(fetchPosts());
-    }, [dispatch]);
+        if (posts.length > 0) {
+            const userIdsInPosts = [...new Set(posts.map((p) => p.userId))];
+            const fetchedUserIds = users.map((u) => u.id);
+            userIdsInPosts.forEach((id) => {
+                if (!fetchedUserIds.includes(id)) dispatch(fetchUserById(id));
+            });
+        }
+    }, [posts, users, dispatch]);
 
-    if (loading) return <div>Loading...</div>;
-    if (error) return <div>Error: {error}</div>;
+    const usersById = useMemo(() => {
+        const map = new Map<number, User>();
+        users.forEach((u) => map.set(u.id, u));
+        return map;
+    }, [users]);
 
-    const handleEditClick = (post: { id: number; title: string; body: string }) => {
+    const handleEditClick = useCallback((post: { id: number; title: string; body: string }) => {
         setSelectedPostForEdit(post.id);
         setEditedTitle(post.title);
         setEditedBody(post.body);
         setEdit(true);
-    };
+    }, []);
 
-    const handleSaveEdit = () => {
+    const handleSaveEdit = useCallback(() => {
         if (selectedPostForEdit !== null) {
-            dispatch(
-                editPost({
-                    id: selectedPostForEdit,
-                    title: editedTitle,
-                    body: editedBody,
-                })
-            );
+            dispatch(editPost({ id: selectedPostForEdit, title: editedTitle, body: editedBody }));
             setEdit(false);
             setSelectedPostForEdit(null);
         }
-    };
-    const handleConfirmDelete = () => {
+    }, [dispatch, selectedPostForEdit, editedTitle, editedBody]);
+
+    const handleDeleteClick = useCallback((postId: number) => {
+        setSelectedPostId(postId);
+        setDeleteModal(true);
+    }, []);
+
+    const handleConfirmDelete = useCallback(() => {
         if (selectedPostId !== null) {
             dispatch(deletePost(selectedPostId));
             setDeleteModal(false);
             setSelectedPostId(null);
         }
-    };
-    const handleDeleteClick = (postId: number) => {
-        setSelectedPostId(postId);
-        setDeleteModal(true);
-    }
+    }, [dispatch, selectedPostId]);
+
+    // stabilize callback wrapper
+    const getDeleteHandler = useCallback((id: number) => () => handleDeleteClick(id), [handleDeleteClick]);
+    const getEditHandler = useCallback(
+        (post: { id: number; title: string; body: string }) => () => handleEditClick(post),
+        [handleEditClick]
+    );
+
+    if (postsLoading || (posts.length > 0 && users.length === 0 && usersLoading)) return <div>Loading...</div>;
+    if (postsError) return <div>Error fetching posts: {postsError}</div>;
+    if (usersError) return <div>Error fetching users: {usersError}</div>;
+
     return (
         <div className="relative w-full min-h-screen bg-bgLight overflow-hidden">
-            {/* BackgroundShape arka plana absolute yerleştirilir */}
-            <div className="fixed inset-0 z-0">
-                <BackgroundShape />
-            </div>
+            <div className="fixed inset-0 z-0"><BackgroundShape /></div>
 
-            {/* İçerik navbar’ın ve arkaplanın üstünde */}
             <div className="relative z-10 container mx-auto pt-20">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                     {posts.map((post) => (
                         <PostCard
                             key={post.id}
-                            post={{ id: post.id, title: post.title, text: post.body }}
-                            setDeleteModal={setDeleteModal}
-                            edit={edit}
-                            setEdit={setEdit}
-                            deleteModal={deleteModal}
-                            onDeleteClick={() => handleDeleteClick(post.id)}
-                            onEditClick={() => handleEditClick(post)}
+                            post={post}
+                            user={usersById.get(post.userId)}
+                            onDeleteClick={getDeleteHandler(post.id)}
+                            onEditClick={getEditHandler(post)}
                         />
                     ))}
                 </div>
             </div>
-            {deleteModal && <DelEditModal onConfirm={handleConfirmDelete} delEdit={{ type: "delete", title: "Confirm Deletion", text: "Are you sure you want to delete this post?" }} setDeleteModal={setDeleteModal} />}
-            {edit && (
-                <EditModal
-                    editedTitle={editedTitle}
-                    setEditedTitle={setEditedTitle}
-                    editedBody={editedBody}
-                    setEditedBody={setEditedBody}
-                    setEdit={setEdit}
-                    handleSaveEdit={handleSaveEdit}
-                />
-            )}
-        </div>
 
+            <Suspense fallback={null}>
+                {deleteModal && (
+                    <DelEditModal
+                        onConfirm={handleConfirmDelete}
+                        delEdit={{ type: "delete", title: "Confirm Deletion", text: "Are you sure?" }}
+                        setDeleteModal={setDeleteModal}
+                    />
+                )}
+
+                {edit && (
+                    <EditModal
+                        editedTitle={editedTitle}
+                        setEditedTitle={setEditedTitle}
+                        editedBody={editedBody}
+                        setEditedBody={setEditedBody}
+                        setEdit={setEdit}
+                        handleSaveEdit={handleSaveEdit}
+                    />
+                )}
+            </Suspense>
+        </div>
     );
 };
 
-export default PostsPage;
+export default React.memo(PostsPage);

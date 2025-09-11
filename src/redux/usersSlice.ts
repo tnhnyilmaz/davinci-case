@@ -78,13 +78,18 @@ const usersSlice = createSlice({
             })
             .addCase(fetchUserById.fulfilled, (state, action) => {
                 state.loading = false;
-                state.users = [action.payload]; // sadece 1 kullanıcıyı listeye koyuyoruz
+                // Eğer kullanıcı zaten varsa ekleme
+                const exists = state.users.find(u => u.id === action.payload.id);
+                if (!exists) {
+                    state.users.push(action.payload);
+                }
             })
+
             .addCase(fetchUserById.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.error.message || 'an error occurred';
             });
 
-    }
+}
 });
 export default usersSlice.reducer;

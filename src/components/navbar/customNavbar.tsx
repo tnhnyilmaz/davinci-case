@@ -6,8 +6,10 @@ type CustomNavbarProps = {
     setOpen: React.Dispatch<React.SetStateAction<boolean>>
     active: string
     setActive: React.Dispatch<React.SetStateAction<string>>
+    onCreateClick: () => void
 }
-const customNavbar = ({ open, setOpen, active, setActive }: CustomNavbarProps) => {
+const customNavbar = ({ open, setOpen,onCreateClick }: CustomNavbarProps) => {
+
     return (
         <nav className="fixed top-0 left-0 w-full h-14 bg-slate-400 z-50 flex items-center  justify-between px-6 md:px-10 ">
             {/* Logo */}
@@ -18,7 +20,10 @@ const customNavbar = ({ open, setOpen, active, setActive }: CustomNavbarProps) =
             />
 
             {/* Menü - Desktop */}
-            <ul className="hidden md:flex gap-10 text-white font-semibold text-lg">
+            <ul className="hidden md:flex gap-10 text-white font-semibold text-lg items-center">
+                <li>
+                    <button onClick={onCreateClick} className="bg-orange p-1 rounded-lg text-white font-semibold hover:bg-opacity-50">Create Post</button>
+                </li>
                 <li className="relative cursor-pointer group">
                     <Link to="/posts">
                         Posts
