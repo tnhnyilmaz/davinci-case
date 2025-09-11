@@ -17,6 +17,13 @@ ESLint ve Prettier Konfigürasyonu: Kod kalitesini ve tutarlılığını artırm
 
 SWC ile Hızlı Derleme: @vitejs/plugin-react-swc kullanarak hızlı ve verimli derleme süreci.
 
+## Teknolojiler
+
+- React 18
+- TypeScript
+- Redux Toolkit
+- Vite
+- Tailwind CSS
 
 ## Kurulum
 
@@ -29,5 +36,14 @@ npm run dev
 ## Uygulama Ekran Görüntüleri
 <img width="2064" height="1508" alt="DAVINCI" src="https://github.com/user-attachments/assets/879de4c2-1f67-477d-b89d-677df86d7550" />
 
-
+## Proje Dosya Yapısı
+davinci-case/
+├─ src/
+│ ├─ components/
+│ ├─ pages/
+│ ├─ redux/
+│ └─ styles/
+├─ public/
+├─ package.json
+└─ tailwind.config.js
 
