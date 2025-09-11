@@ -5,6 +5,9 @@ Davinci Case, Vite, React ve TypeScript kullanarak geliştirilmiş modern bir fr
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
 - [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
+## Vercel deploy
+- https://davinci-case.vercel.app/posts
+
 ## Özellikler
 
 Vite ile Hızlı Başlangıç: Geliştirme sürecini hızlandıran modern bir yapılandırma.
