@@ -32,6 +32,7 @@ const PostsPage = () => {
     useEffect(() => { dispatch(fetchPosts()); }, [dispatch]);
 
     useEffect(() => {
+        // posts yüklendikten sonra, eğer users dizisi boşsa, postların userId'lerine göre kullanıcıları çek
         if (posts.length > 0) {
             const userIdsInPosts = [...new Set(posts.map((p) => p.userId))];
             const fetchedUserIds = users.map((u) => u.id);
@@ -40,13 +41,19 @@ const PostsPage = () => {
             });
         }
     }, [posts, users, dispatch]);
-
+ 
+    // users dizisini id'ye göre map'e çeviriyoruz
     const usersById = useMemo(() => {
         const map = new Map<number, User>();
         users.forEach((u) => map.set(u.id, u));
         return map;
     }, [users]);
 
+
+    // usecallback ile sarmalanmış fonksiyonlar
+    // böylece props olarak geçerken referans değişimi olmaz
+    // ve PostCard componenti gereksiz yere re-render olmaz
+    // çünkü PostCard React.memo ile sarmalanmış durumda
     const handleEditClick = useCallback((post: { id: number; title: string; body: string }) => {
         setSelectedPostForEdit(post.id);
         setEditedTitle(post.title);
@@ -54,7 +61,9 @@ const PostsPage = () => {
         setEdit(true);
     }, []);
 
+    //
     const handleSaveEdit = useCallback(() => {
+        // selectedPostForEdit null değilse düzenlemeyi dispatch et
         if (selectedPostForEdit !== null) {
             dispatch(editPost({ id: selectedPostForEdit, title: editedTitle, body: editedBody }));
             setEdit(false);
@@ -63,6 +72,7 @@ const PostsPage = () => {
     }, [dispatch, selectedPostForEdit, editedTitle, editedBody]);
 
     const handleDeleteClick = useCallback((postId: number) => {
+        // selectedPostId'yi ayarla ve modalı aç
         setSelectedPostId(postId);
         setDeleteModal(true);
     }, []);

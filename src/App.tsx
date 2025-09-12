@@ -23,7 +23,7 @@ const dispatch = useDispatch<AppDispatch>();
           setOpen={setOpen}
           active={active}
           setActive={setActive}
-          onCreateClick={() => setCreateModalOpen(true)} // burası modal açacak
+          onCreateClick={() => setCreateModalOpen(true)} 
         />
         <Routes>
           <Route path="/" element={<PostsPage />} />

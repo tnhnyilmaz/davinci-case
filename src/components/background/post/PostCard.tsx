@@ -1,5 +1,5 @@
 import React from "react";
-
+    
 type User = {
     id: number;
     name: string;
@@ -24,13 +24,14 @@ const PostCard = ({ post, user, onDeleteClick, onEditClick }: PostCardProps) => 
     return (
         <div className="relative flex justify-center mt-10 group">
             <div className="w-full h-56 bg-blackCard rounded-2xl p-5 flex flex-col justify-between shadow-lg relative overflow-hidden transition-transform duration-300 group-hover:scale-105 group-hover:shadow-2xl">
+                { /* Post Body */}
                 <p
                     className={`text-left text-white mt-5 mx-auto justify-center ${post.body.length > 200 ? "text-sm" : "text-base"
                         }`}
                 >
                     {post.body}
                 </p>
-
+                { /* User Info & Edit/Delete Buttons */}
                 <div className="flex gap-2 justify-between mt-2 items-center">
                     <div className="flex items-center gap-1">
                         <div className="w-10 h-10 rounded-full bg-white overflow-hidden">
@@ -45,7 +46,7 @@ const PostCard = ({ post, user, onDeleteClick, onEditClick }: PostCardProps) => 
                             <p className="font-extralight text-xs">@{user?.username ?? "..."}</p>
                         </div>
                     </div>
-
+                    { /*/ Edit & Delete Buttons */}
                     <div className="flex gap-2">
                         <button
                             onClick={onDeleteClick}
@@ -90,7 +91,7 @@ const PostCard = ({ post, user, onDeleteClick, onEditClick }: PostCardProps) => 
                     </div>
                 </div>
             </div>
-
+            {/** BAşlık kısmı */}
             <div
                 className={`absolute top-0 justify-center left-1/2 text-center border-zinc-800 items-center border-2 font-semibold -translate-x-1/2 -translate-y-1/2 w-3/4 h-16 bg-white rounded-2xl p-5 shadow-lg transition-all duration-300 group-hover:scale-105 group-hover:bg-orange-200 ${post.title.length > 30 ? "text-sm" : "text-base"
                     }`}

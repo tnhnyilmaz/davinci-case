@@ -30,7 +30,7 @@ type UserCardProps = {
         };
     };
 }
-//Confirm Deletion Are you sure you want to delete this post?
+
 const UserCard = ({ user }: UserCardProps) => {
     const navigation = useNavigate();
 

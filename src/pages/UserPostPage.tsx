@@ -23,6 +23,7 @@ const UserPostPage = () => {
     const [editedBody, setEditedBody] = useState("");
 
     const handleEditClick = (post: { id: number; title: string; body: string }) => {
+        // Düzenlenecek postu seç ve modalı aç
         setSelectedPostId(post.id);
         setEditedTitle(post.title);
         setEditedBody(post.body);
@@ -30,6 +31,7 @@ const UserPostPage = () => {
     };
 
     const handleSaveEdit = () => {
+        // Düzenlemeyi kaydet
         if (selectedPostId !== null) {
             dispatch(editPost({ id: selectedPostId, title: editedTitle, body: editedBody }));
             setEdit(false);
@@ -38,11 +40,13 @@ const UserPostPage = () => {
     };
 
     const handleDeleteClick = (postId: number) => {
+        // Silinecek postu seç ve modalı aç
         setSelectedPostId(postId);
         setDeleteModal(true);
     };
 
     const handleConfirmDelete = () => {
+        // Silme işlemini onayla
         if (selectedPostId !== null) {
             dispatch(deletePost(selectedPostId));
             setDeleteModal(false);
@@ -59,6 +63,7 @@ const UserPostPage = () => {
     };
 
     useEffect(() => {
+        // id değiştiğinde kullanıcıyı ve postlarını çek
         if (id) {
             dispatch(fetchUserById(Number(id)));
             dispatch(fetchPostsByUserId(Number(id)));

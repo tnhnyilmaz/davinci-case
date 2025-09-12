@@ -101,7 +101,7 @@ export const editPost = createAsyncThunk<Post, { id: number; title: string; body
 
             const updatedPost = await res.json();
             return updatedPost;
-        } catch (err) { // err: any yerine sadece err kullanın
+        } catch (err) {
             if (err instanceof Error) {
                 return rejectWithValue(err.message);
             }

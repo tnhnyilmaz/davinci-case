@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-
+// Post oluştuturken açılan modal
 type CreatePostModalProps = {
     open: boolean;
     setOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -14,6 +14,7 @@ const CreateModal = ({ open, setOpen, onSave }: CreatePostModalProps) => {
     return (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
             <div className="bg-white p-6 rounded-lg w-96 flex flex-col gap-4">
+                {/* Modal Başlık, Inputlar ve Butonlar */}
                 <h2 className="text-xl font-bold">Create Post</h2>
                 <input
                     type="text"

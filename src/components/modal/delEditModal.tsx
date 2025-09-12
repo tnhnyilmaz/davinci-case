@@ -11,6 +11,8 @@ type delEditModalProps = {
     onConfirm?: () => void;
 
 }
+
+{ /** Delete işlemi yaparken açılacak olan modal */}
 const DelEditModal = ({ delEdit, setDeleteModal ,onConfirm}: delEditModalProps) => {
 
     return (
